@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatório de Performance — Meta Ads | Keep ads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --panel:#ffffff; --panel2:#f7f9fb; --line:#e8ebef; --line2:#d8dde3;
+ --txt:#0D0D0D; --dim:#6b7280; --dim2:#9aa5b1;
+ --green:#00CA9E; --green-d:#00a884;
+ --alert:#ef5b4c; --amber:#D69022; --slate:#6E86A6;
+ --shadow:0 1px 3px rgba(13,13,13,.04); --shadow2:0 6px 24px rgba(13,13,13,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter','Poppins',sans-serif;background:var(--panel2);color:var(--txt);line-height:1.5;padding:0 0 60px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.pop{font-family:'Poppins',sans-serif}
+
+/* header */
+header{background:var(--panel);border-bottom:2px solid var(--txt);padding:22px 0 20px;margin-bottom:24px}
+.brand{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.logo{font-family:'Poppins';font-weight:800;font-size:24px;letter-spacing:-.5px}
+.logo .k{color:var(--green-d)} .logo .a{color:var(--txt)}
+.logo small{display:block;font-size:10px;font-weight:500;color:var(--dim2);letter-spacing:2px;text-transform:uppercase;margin-top:-2px}
+.hd-meta{text-align:right}
+.hd-meta .t{font-family:'Poppins';font-weight:700;font-size:15px}
+.hd-meta .s{font-size:12px;color:var(--dim)}
+
+/* account tabs */
+.acct{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.acct button{font-family:'Poppins';font-weight:600;font-size:14px;padding:11px 20px;border:1px solid var(--line2);background:var(--panel);color:var(--dim);border-radius:12px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.acct button .h{font-size:11px;font-weight:500;color:var(--dim2)}
+.acct button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.acct button.on .h{color:rgba(255,255,255,.85)}
+
+/* kpi overview */
+.kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;box-shadow:var(--shadow)}
+.kpi .lab{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;color:var(--dim2);display:flex;align-items:center;gap:6px}
+.kpi .dot{width:8px;height:8px;border-radius:50%}
+.kpi .num{font-family:'Poppins';font-weight:800;font-size:28px;margin-top:8px;letter-spacing:-.5px}
+.kpi .sub{font-size:12px;color:var(--dim);margin-top:2px}
+
+/* section */
+.sec-title{font-family:'Poppins';font-weight:700;font-size:16px;margin:30px 0 14px;display:flex;align-items:center;gap:10px}
+.sec-title .bar{width:4px;height:18px;background:var(--green);border-radius:2px}
+
+/* obj filter */
+.filter{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.filter button{font-family:'Poppins';font-weight:600;font-size:13px;padding:8px 16px;border:1px solid var(--line2);background:var(--panel);color:var(--dim);border-radius:20px;cursor:pointer;transition:.15s}
+.filter button.on{background:var(--txt);color:#fff;border-color:var(--txt)}
+
+/* obj panel */
+.obj{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:0;box-shadow:var(--shadow);margin-bottom:18px;overflow:hidden}
+.obj-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.obj-head .left{display:flex;align-items:center;gap:12px}
+.obj-tag{font-family:'Poppins';font-weight:700;font-size:15px;padding:5px 12px;border-radius:8px;color:#fff}
+.obj-desc{font-size:12px;color:var(--dim);max-width:340px}
+.obj-stats{display:flex;gap:26px;flex-wrap:wrap}
+.obj-stats .st .v{font-family:'Poppins';font-weight:800;font-size:20px;letter-spacing:-.4px}
+.obj-stats .st .l{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--dim2)}
+
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{text-align:left;font-family:'Poppins';font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--dim2);padding:12px 20px;border-bottom:1px solid var(--line);background:var(--panel2)}
+thead th.r,tbody td.r{text-align:right}
+tbody td{padding:11px 20px;border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--panel2)}
+.cname{font-weight:500;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barcell{position:relative}
+.barwrap{display:flex;align-items:center;gap:10px;justify-content:flex-end}
+.minibar{height:7px;border-radius:4px;min-width:4px}
+.val-strong{font-family:'Poppins';font-weight:700}
+.pill{font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px}
+.pill.good{background:rgba(0,202,158,.12);color:var(--green-d)}
+.pill.warn{background:rgba(214,144,34,.14);color:var(--amber)}
+.pill.bad{background:rgba(239,91,76,.12);color:var(--alert)}
+
+/* diagnostic */
+.diag{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
+.diag h3{font-size:15px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.diag p{font-size:13.5px;color:#31363c;margin-bottom:14px}
+.diag p b{color:var(--txt)}
+.diag .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:6px 0 18px}
+.acard{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px}
+.acard .h{font-family:'Poppins';font-weight:700;font-size:13px;margin-bottom:6px;display:flex;align-items:center;gap:7px}
+.acard .h .n{width:20px;height:20px;border-radius:6px;background:var(--green);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.acard p{font-size:12.5px;color:var(--dim);margin:0}
+.acard .imp{font-size:11.5px;color:var(--green-d);font-weight:600;margin-top:8px}
+.split{height:1px;background:var(--line);margin:20px 0}
+.note{font-size:11.5px;color:var(--dim2);border-left:3px solid var(--line2);padding:6px 0 6px 12px;margin-top:10px}
+footer{text-align:center;font-size:11px;color:var(--dim2);margin-top:34px}
+.hidden{display:none}
+@media(max-width:820px){.kgrid{grid-template-columns:repeat(2,1fr)}.diag .grid2{grid-template-columns:1fr}.cname{max-width:180px}}
+</style>
+</head>
+<body>
+<header><div class="wrap brand">
+ <div class="logo"><span class="k">Keep</span><span class="a">ads</span><small>performance & estratégia</small></div>
+ <div class="hd-meta"><div class="t">Relatório de Performance — Meta Ads</div><div class="s">Período: 04 de agosto de 2026</div></div>
+</div></header>
+
+<div class="wrap">
+ <div class="acct" id="acct"></div>
+ <div class="kgrid" id="kgrid"></div>
+
+ <div class="sec-title"><span class="bar"></span>Resultado por objetivo</div>
+ <div class="filter" id="filter"></div>
+ <div id="objwrap"></div>
+
+ <div class="sec-title"><span class="bar"></span>Diagnóstico e plano de ação</div>
+ <div id="diag"></div>
+
+ <footer>Keep ads · Relatório gerado a partir da exportação do Gerenciador de Anúncios da Meta · valores em BRL</footer>
+</div>
+
+<script>
+const DATA = {"fabio": {"label": "Fábio Queiroz", "handle": "@fabioqueiroz.asserj", "total": 165.51, "obj": {"Reconhecimento": {"val": 20.39, "res": 19774, "cpr": 0.001, "creatives": [{"name": "Já me fizeram muitas perguntas", "val": 3.29, "res": 2810, "cpr": 0.0012}, {"name": "Você conhece a marca Innovation", "val": 3.34, "res": 2561, "cpr": 0.0013}, {"name": "Uma edição histórica! 🤯", "val": 0.68, "res": 2422, "cpr": 0.0003}, {"name": "Dia de mais uma reunião", "val": 2.74, "res": 2402, "cpr": 0.0011}, {"name": "Descompressão pré-Rio Innovation", "val": 0.57, "res": 2190, "cpr": 0.0003}, {"name": "Ela está nascendo!", "val": 1.98, "res": 1659, "cpr": 0.0012}, {"name": "Se o nosso grande objetivo", "val": 2.03, "res": 1550, "cpr": 0.0013}, {"name": "Os portões da 6ª edição", "val": 1.62, "res": 1362, "cpr": 0.0012}, {"name": "Isso você só vê", "val": 1.91, "res": 1262, "cpr": 0.0015}, {"name": "Agora é oficial!", "val": 0.89, "res": 872, "cpr": 0.001}, {"name": "fabio foto", "val": 0.89, "res": 654, "cpr": 0.0014}, {"name": "Simbiose é um", "val": 0.43, "res": 344, "cpr": 0.0013}, {"name": "Entramos na semana da 6ª", "val": 0.02, "res": 87, "cpr": 0.0002}]}, "Engajamento": {"val": 83.32, "res": 1580, "cpr": 0.0527, "creatives": [{"name": "Me desculpem a emoção", "val": 36.49, "res": 330, "cpr": 0.1106}, {"name": "Você conhece a marca Innovation", "val": 8.9, "res": 59, "cpr": 0.1508}, {"name": "Descompressão pré-Rio Innovation", "val": 8.75, "res": 18, "cpr": 0.4861}, {"name": "Ela está nascendo!", "val": 5.77, "res": 11, "cpr": 0.5245}, {"name": "Uma edição histórica! 🤯", "val": 6.12, "res": 10, "cpr": 0.612}, {"name": "Já me fizeram muitas perguntas", "val": 2.09, "res": 10, "cpr": 0.209}, {"name": "Entramos na semana da 6ª", "val": 0.89, "res": 9, "cpr": 0.0989}, {"name": "Isso é @eu.convidado !", "val": 3.85, "res": 9, "cpr": 0.4278}, {"name": "Se o nosso grande objetivo", "val": 1.85, "res": 4, "cpr": 0.4625}, {"name": "Agora é oficial!", "val": 2.77, "res": 2, "cpr": 1.385}, {"name": "Dia de mais uma reunião", "val": 1.85, "res": 2, "cpr": 0.925}, {"name": "Os portões da 6ª edição", "val": 3.99, "res": 2, "cpr": 1.995}]}, "Tráfego": {"val": 61.8, "res": 504, "cpr": 0.1226, "creatives": [{"name": "Já que hoje é Dia da...", "val": 33.25, "res": 347, "cpr": 0.0958}, {"name": "Você tem dificuldades de falar...", "val": 28.55, "res": 157, "cpr": 0.1818}]}}}, "asserj": {"label": "ASSERJ", "handle": "@asserjsupermercados", "total": 135.27, "obj": {"Reconhecimento": {"val": 39.45, "res": 33070, "cpr": 0.0012, "creatives": [{"name": "Abril também", "val": 10.41, "res": 9502, "cpr": 0.0011}, {"name": "As grandes transformações", "val": 7.02, "res": 6127, "cpr": 0.0011}, {"name": "o que existe em comum", "val": 6.98, "res": 5870, "cpr": 0.0012}, {"name": "O @conectavarejo está chegando!", "val": 4.04, "res": 3662, "cpr": 0.0011}, {"name": "Chegou o dia! 🥹", "val": 4.2, "res": 3070, "cpr": 0.0014}, {"name": "NÃO SEJA O PRÓXIMO! ⚠️👀", "val": 2.72, "res": 2272, "cpr": 0.0012}, {"name": "Quer sentir o gostinho", "val": 3.1, "res": 2263, "cpr": 0.0014}, {"name": "Primeiro dia de Conecta Varejo", "val": 0.58, "res": 547, "cpr": 0.0011}, {"name": "O @florestasm", "val": 0.4, "res": 360, "cpr": 0.0011}]}, "Engajamento": {"val": 54.92, "res": 8272, "cpr": 0.0066, "creatives": [{"name": "As portas da loja do", "val": 9.56, "res": 3426, "cpr": 0.0028}, {"name": "NÃO SEJA O PRÓXIMO! ⚠️👀", "val": 6.45, "res": 1885, "cpr": 0.0034}, {"name": "As grandes transformações", "val": 9.16, "res": 1213, "cpr": 0.0076}, {"name": "Chegou o dia! 🥹", "val": 5.11, "res": 910, "cpr": 0.0056}, {"name": "o que existe em comum", "val": 8.18, "res": 602, "cpr": 0.0136}, {"name": "⚠️ ATENÇÃO, SUPERMERCADISTA! ⚠️", "val": 7.44, "res": 128, "cpr": 0.0581}, {"name": "O @conectavarejo está chegando!", "val": 3.67, "res": 59, "cpr": 0.0622}, {"name": "Quer sentir o gostinho", "val": 4.58, "res": 42, "cpr": 0.109}, {"name": "Primeiro dia de Conecta Varejo", "val": 0.77, "res": 7, "cpr": 0.11}]}, "Tráfego": {"val": 40.9, "res": 101, "cpr": 0.405, "creatives": [{"name": "Seguidores 08.09", "val": 16.51, "res": 52, "cpr": 0.3175}, {"name": "Quando a força 2306", "val": 20.9, "res": 33, "cpr": 0.6333}, {"name": "supermarket 03.10", "val": 3.49, "res": 16, "cpr": 0.2181}]}}}};
+
+const OBJ_META = {
+ 'Reconhecimento':{color:'#6E86A6', unit:'Alcance', unitShort:'pessoas', costLabel:'CPM (custo/mil)',
+   desc:'Fazer a marca aparecer para o máximo de gente do setor. Métrica: pessoas alcançadas e custo por mil impressões.'},
+ 'Engajamento':{color:'#00a884', unit:'Interações', unitShort:'interações', costLabel:'Custo por interação',
+   desc:'Gerar curtidas, comentários e salvamentos. Sinaliza qual conteúdo ressoa com a audiência.'},
+ 'Tráfego':{color:'#D69022', unit:'Visitas ao perfil', unitShort:'visitas', costLabel:'Custo por visita ao perfil',
+   desc:'Levar gente para o perfil. É o topo do funil de aquisição de seguidor qualificado.'}
+};
+const OBJ_ORDER=['Tráfego','Engajamento','Reconhecimento'];
+
+let curAcct='fabio', curFilter='Todos';
+const fmtBRL=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtN=v=>v.toLocaleString('pt-BR');
+const fmtC=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:v<0.1?4:2,maximumFractionDigits:v<0.1?4:2});
+
+function cpmOf(o){return o.cpr*1000;}
+function unitCost(name,o){return name==='Reconhecimento'?cpmOf(o):o.cpr;}
+
+function buildAcct(){
+ const el=document.getElementById('acct'); el.innerHTML='';
+ for(const k in DATA){const a=DATA[k];const b=document.createElement('button');
+  b.className=k===curAcct?'on':''; b.innerHTML=`${a.label}<span class="h">${a.handle}</span>`;
+  b.onclick=()=>{curAcct=k;curFilter='Todos';render();}; el.appendChild(b);}
+}
+function buildFilter(){
+ const el=document.getElementById('filter'); el.innerHTML='';
+ ['Todos',...OBJ_ORDER].forEach(f=>{const b=document.createElement('button');
+  b.className=f===curFilter?'on':''; b.textContent=f;
+  b.onclick=()=>{curFilter=f;render();}; el.appendChild(b);});
+}
+function buildKpi(){
+ const a=DATA[curAcct], o=a.obj, el=document.getElementById('kgrid');
+ const cards=[
+  {lab:'Investimento total',dot:'var(--txt)',num:fmtBRL(a.total),sub:'no período'},
+  {lab:'Alcance',dot:OBJ_META['Reconhecimento'].color,num:fmtN(o['Reconhecimento'].res),sub:'pessoas alcançadas'},
+  {lab:'Interações',dot:OBJ_META['Engajamento'].color,num:fmtN(o['Engajamento'].res),sub:'curtidas, coment., salv.'},
+  {lab:'Visitas ao perfil',dot:OBJ_META['Tráfego'].color,num:fmtN(o['Tráfego'].res),sub:'topo do funil de seguidor'}
+ ];
+ el.innerHTML=cards.map(c=>`<div class="kpi"><div class="lab"><span class="dot" style="background:${c.dot}"></span>${c.lab}</div><div class="num">${c.num}</div><div class="sub">${c.sub}</div></div>`).join('');
+}
+function objPanel(name){
+ const a=DATA[curAcct], o=a.obj[name], m=OBJ_META[name];
+ const share=(o.val/a.total*100);
+ const uc=unitCost(name,o);
+ const maxRes=Math.max(...o.creatives.map(c=>c.res),1);
+ const rows=o.creatives.map(c=>{
+   const w=(c.res/maxRes*100).toFixed(0);
+   const cu=name==='Reconhecimento'?c.cpr*1000:c.cpr;
+   return `<tr>
+     <td class="cname" title="${c.name.replace(/"/g,'')}">${c.name}</td>
+     <td class="r barcell"><div class="barwrap"><div class="minibar" style="width:${w}%;background:${m.color}"></div><span class="val-strong">${fmtN(c.res)}</span></div></td>
+     <td class="r">${fmtC(cu)}</td>
+     <td class="r">${fmtBRL(c.val)}</td></tr>`;}).join('');
+ return `<div class="obj">
+  <div class="obj-head">
+   <div class="left"><span class="obj-tag" style="background:${m.color}">${name}</span>
+     <span class="obj-desc">${m.desc}</span></div>
+   <div class="obj-stats">
+     <div class="st"><div class="v">${fmtBRL(o.val)}</div><div class="l">Investido · ${share.toFixed(0)}% da verba</div></div>
+     <div class="st"><div class="v">${fmtN(o.res)}</div><div class="l">${m.unit}</div></div>
+     <div class="st"><div class="v" style="color:${m.color}">${fmtC(uc)}</div><div class="l">${m.costLabel}</div></div>
+   </div></div>
+  <table><thead><tr><th>Criativo</th><th class="r">${m.unit}</th><th class="r">${m.costLabel.split(' ')[0]==='CPM'?'CPM':'Custo unit.'}</th><th class="r">Investido</th></tr></thead>
+  <tbody>${rows}</tbody></table></div>`;
+}
+function buildObj(){
+ const el=document.getElementById('objwrap');
+ const list=curFilter==='Todos'?OBJ_ORDER:[curFilter];
+ el.innerHTML=list.map(objPanel).join('');
+}
+function buildDiag(){document.getElementById('diag').innerHTML=DIAG[curAcct];}
+
+function render(){buildAcct();buildFilter();buildKpi();buildObj();buildDiag();}
+
+const DIAG={
+ fabio:`<div class="diag">
+  <h3>🎯 Fábio Queiroz — leitura da verba</h3>
+  <p>Investimento de <b>R$ 165,51</b> no período, distribuído em <b>Engajamento (50%)</b>, <b>Tráfego (37%)</b> e <b>Reconhecimento (13%)</b>. Os três objetivos entregam dentro ou abaixo dos tetos de custo do nicho de personal brand B2B. O ponto de atenção não é eficiência, é <b>alocação</b>: metade da verba está no objetivo que menos puxa seguidor.</p>
+  <div class="grid2">
+   <div class="acard"><div class="h"><span class="n">✓</span>O que está funcionando</div>
+     <p>Reconhecimento a <b>CPM R$ 1,03</b> (19.774 pessoas por R$ 20). Alcance barato e volumoso. No Engajamento, <b>"Me desculpem a emoção"</b> puxou 330 interações a R$ 0,11 — conteúdo autêntico e emocional performa muito acima da média, exatamente o DNA de personal brand.</p>
+     <div class="imp">Autenticidade &gt; produção. Replicar o tom pessoal.</div></div>
+   <div class="acard"><div class="h"><span class="n">!</span>O gargalo de crescimento</div>
+     <p>O <b>Tráfego</b> (visitas ao perfil) é o motor real de aquisição de seguidor, e leva só 37% da verba. Dentro dele, <b>"Já que hoje é Dia da..."</b> converte a <b>R$ 0,096/visita</b>, o dobro da eficiência do outro criativo (R$ 0,18). Há capacidade ociosa no melhor criativo de aquisição.</p>
+     <div class="imp">Espaço claro para escalar visitas mantendo o custo baixo.</div></div>
+  </div>
+  <div class="split"></div>
+  <h3>Plano de ação</h3>
+  <div class="grid2">
+   <div class="acard"><div class="h"><span class="n">1</span>Realocar verba para Tráfego</div>
+     <p>O Engajamento já performa barato e não precisa de mais empurrão. Migrar ~R$ 20–30/dia do Engajamento para o objetivo de Tráfego, concentrando no criativo "Dia da..." (R$ 0,096/visita).</p>
+     <div class="imp">Impacto: +200 a +300 visitas ao perfil/dia no mesmo orçamento.</div></div>
+   <div class="acard"><div class="h"><span class="n">2</span>Amarrar visita a seguidor</div>
+     <p>Visita ao perfil é o passo antes do seguidor. Cruzar com o Insights nativo do Instagram para medir o <b>custo por seguidor real</b> e validar a meta de R$ 1,50–4,00 do nicho.</p>
+     <div class="imp">Impacto: leitura correta de CAC de audiência, não só de tráfego.</div></div>
+  </div>
+  <div class="note">Observação: os criativos de Engajamento com custo por interação acima de R$ 0,50 ("Os portões da 6ª edição", "Agora é oficial!", "Dia de mais uma reunião") tiveram volume baixo e podem ser pausados sem perda relevante.</div>
+ </div>`,
+ asserj:`<div class="diag">
+  <h3>🎯 ASSERJ — leitura da verba</h3>
+  <p>Investimento de <b>R$ 135,27</b>, distribuído de forma equilibrada: <b>Engajamento (41%)</b>, <b>Tráfego (30%)</b> e <b>Reconhecimento (29%)</b>. O Engajamento entrega barato de forma excepcional, mas o objetivo de crescimento de seguidor (Tráfego) está mais caro que o da conta pessoal e precisa de criativo mais forte.</p>
+  <div class="grid2">
+   <div class="acard"><div class="h"><span class="n">✓</span>O que está funcionando</div>
+     <p>Engajamento a <b>R$ 0,0066/interação</b> — praticamente de graça. O carrossel/post <b>"As portas da loja do"</b> gerou 3.426 interações a R$ 0,0028. Conteúdo institucional ligado ao <b>Conecta Varejo</b> engaja muito. Reconhecimento a CPM R$ 1,19, saudável.</p>
+     <div class="imp">Conteúdo de evento é o ativo de engajamento da conta.</div></div>
+   <div class="acard"><div class="h"><span class="n">!</span>O gargalo de crescimento</div>
+     <p>Visita ao perfil a <b>R$ 0,41</b> — cerca de <b>3x o custo do Fábio</b> (R$ 0,12). O criativo <b>"Quando a força"</b> puxa a média para cima (R$ 0,63/visita). O mais eficiente, <b>"supermarket 03.10"</b>, ficou a R$ 0,22 mas com só R$ 3,49 investidos.</p>
+     <div class="imp">Aquisição de seguidor está cara e sub-investida no melhor criativo.</div></div>
+  </div>
+  <div class="split"></div>
+  <h3>Plano de ação</h3>
+  <div class="grid2">
+   <div class="acard"><div class="h"><span class="n">1</span>Pausar o criativo caro e escalar o barato</div>
+     <p>Pausar <b>"Quando a força" (R$ 0,63/visita)</b> e realocar a verba para <b>"supermarket 03.10" (R$ 0,22/visita)</b>, que estava com investimento mínimo. Testar novo gancho de valor para o supermercadista no topo.</p>
+     <div class="imp">Impacto: custo por visita da conta caindo de R$ 0,41 para ~R$ 0,25.</div></div>
+   <div class="acard"><div class="h"><span class="n">2</span>Usar o conteúdo de evento como isca de tráfego</div>
+     <p>O que já engaja barato (Conecta Varejo, "As portas da loja do") pode virar criativo de Tráfego, levando quem interage a visitar e seguir o perfil. Aproveita o sinal orgânico que já existe.</p>
+     <div class="imp">Impacto: transformar engajamento barato em seguidor qualificado.</div></div>
+  </div>
+  <div class="note">Observação: no Engajamento, "Quer sentir o gostinho" e "Primeiro dia de Conecta Varejo" (R$ 0,11/interação) ficaram acima da média da conta, mas ainda dentro do teto do nicho.</div>
+ </div>`
+};
+
+render();
+</script>
+</body>
+</html>
